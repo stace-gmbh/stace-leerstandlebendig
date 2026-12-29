@@ -75,8 +75,8 @@
 @keyframes mk_plop{0%,55%{transform:translate(0,0) rotate(0)}70%{transform:translate(-3%,3%) rotate(-8deg)}85%,100%{transform:translate(0,0) rotate(0)}}
 .mh .mplay .m-dance{animation:mk_dance .6s ease-in-out 6}
 @keyframes mk_dance{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-4%) rotate(-5deg)}75%{transform:translateY(-4%) rotate(5deg)}}
-.mh .mplay .m-strut{animation:mk_strut .9s ease-in-out 4}
-@keyframes mk_strut{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(-3deg) translateY(-1%)}75%{transform:rotate(3deg) translateY(-1%)}}
+.mh .mplay .m-strut{animation:mk_strut 2.6s cubic-bezier(.45,0,.55,1) 2}
+@keyframes mk_strut{0%,100%{transform:rotate(0) translateY(0) scale(1)}30%{transform:rotate(-1.4deg) translateY(-.7%) scale(1.012)}50%{transform:rotate(-.4deg) translateY(-.9%) scale(1.015)}75%{transform:rotate(1.2deg) translateY(-.5%) scale(1.01)}}
 .mh .mplay .m-bounce{animation:mk_bounce .4s ease-in-out 8}
 @keyframes mk_bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-3%)}}
 .mh .mplay .m-slap{animation:mk_slap 1.4s ease-in 2}
@@ -627,7 +627,7 @@ document.querySelectorAll('#rooms .w').forEach(room=>{const n=+room.dataset.n,g=
   if(d.bubble){const bb=document.createElement('div');bb.className='mbub';bb.textContent=d.bubble.txt;bb.style.left=d.bubble.x+'%';bb.style.top=d.bubble.y+'%';pic.append(bb)}
   const out=document.createElement('div');out.className='mpico';w.append(out);
   if(KEY(n)===10){const z=document.createElement('img');z.className='mzopf';z.src=U('m/f10_zopf.png');z.alt='';Object.assign(z.style,{position:'absolute',left:(296/720*100)+'%',top:'100%',width:(104/720*100)+'%',clipPath:'inset(0 0 100% 0)',webkitClipPath:'inset(0 0 100% 0)'});out.append(z)}
-  const fit=()=>{const st={width:W+'px',height:H+'px',left:'0px',top:'0px'};Object.assign(pic.style,st);Object.assign(out.style,st)};
+  const CROP={1:[12,99]},cr=CROP[KEY(n)];const fit=()=>{const pw=cr?W*100/(cr[1]-cr[0]):W;const st={width:pw+'px',height:H+'px',left:(cr?-pw*cr[0]/100:0)+'px',top:'0px'};Object.assign(pic.style,st);Object.assign(out.style,st)};
   img.onload=fit;if(img.complete)fit();
   layer.append(w);win[n]={w,g,room,pic,fx,out,d,Q}});
 function place(){const sr=stage.getBoundingClientRect(),vr=svg.getBoundingClientRect(),vb=(svg.getAttribute('viewBox')||'0 0 1 1').split(/[\s,]+/).map(Number);
