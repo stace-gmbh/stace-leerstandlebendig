@@ -378,10 +378,10 @@ footer{background:var(--bg2);padding:20px 0;font-size:13px;color:var(--mute)}
 </style>
 <style>
 .pstreet{font:58px Righteous,Figtree,sans-serif;fill:#ffe9a8;letter-spacing:1px;paint-order:stroke;stroke:#1a1426;stroke-width:6px}
-#pcap{position:absolute;left:0;right:0;top:0;padding:1.6vh 6vw 3.2vh;text-align:center;background:linear-gradient(rgba(18,13,38,.92),rgba(18,13,38,.75) 70%,rgba(18,13,38,0));color:#fff;font-family:Righteous,Figtree,sans-serif;opacity:0;transform:translateY(-14px);transition:opacity .8s,transform .8s;pointer-events:none;z-index:20}
-#pcap.on{opacity:1;transform:none}
-#pcap b{display:block;font-weight:400;font-size:3.4vw;line-height:1.1;color:#ffd27a}
-#pcap span{display:block;font-size:1.75vw;line-height:1.3;max-width:70vw;margin:.6vh auto 0;color:#fff4e0}
+#pcap{position:absolute;right:4vw;top:50%;width:40vw;padding:3vw 3vw 3.2vw;border-radius:2vw;background:rgba(18,13,38,.86);box-shadow:0 1vw 4vw rgba(0,0,0,.45);color:#fff;font-family:Righteous,Figtree,sans-serif;opacity:0;transform:translate(3vw,-50%);transition:opacity 1s,transform 1s;pointer-events:none;z-index:20}
+#pcap.on{opacity:1;transform:translate(0,-50%)}
+#pcap b{display:block;font-weight:400;font-size:3.6vw;line-height:1.1;color:#ffd27a}
+#pcap span{display:block;font-size:2.15vw;line-height:1.35;margin-top:1.6vw;color:#fff4e0}
 </style>
 </head>
 <body>
@@ -788,8 +788,8 @@ if(PROJ){
   const ease2=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
   function camera(t,ms,done){const s=[...vb];t=clampVB(t);tween(ms,k=>{k=ease2(k);setVB(s.map((x,i)=>x+(t[i]-x)*k))},done)}
   function target(n){const bb=hitEl[n].getBBox(),as=fit[2]/fit[3],cx=bb.x+bb.width/2;
-    if(n===10){const h=bb.height*2.75,w=h*as;return[cx-w/2,bb.y-h*.2,w,h]}
-    const h=bb.height*1.5,w=h*as;return[cx-w/2,bb.y+bb.height/2-h*.6,w,h]}
+    if(n===10){const h=bb.height*2.75,w=h*as;return[cx-w*.3,bb.y-h*.12,w,h]}
+    const h=bb.height*1.22,w=h*as;return[cx-w*.3,bb.y+bb.height/2-h*.5,w,h]}
   // Stimmung am Himmel in den Pausen
   function snow(){const s=document.getElementById('snow');s.classList.remove('on');void s.getBBox();s.classList.add('on');setTimeout(()=>s.classList.remove('on'),7500)}
   function fireworks(){const f=document.getElementById('fw');f.classList.remove('on');void f.getBBox();f.classList.add('on');setTimeout(()=>f.classList.remove('on'),3500)}
@@ -806,7 +806,9 @@ if(PROJ){
   // Ablauf: 5 s ganzes Haus, dann Fenster heranzoomen, Animation, herauszoomen
   function idle(){mood();setTimeout(zoomIn,5000)}
   function zoomIn(){const n=nextWin();last=n;camera(target(n),1700,()=>{showCap(n);play(n,true);
-    setTimeout(()=>{hideCap();camera(fit,1700,idle)},(window.MH?MH.dur(n):5200)+700)})}
+    const d=window.MH?MH.dur(n):5200,hold=Math.max(14000,2*d+1800);
+    if(d+1200+d<=hold)setTimeout(()=>play(n,true),d+1200);
+    setTimeout(()=>{hideCap();camera(fit,1700,idle)},hold)})}
   setTimeout(idle,1500);
   setInterval(()=>{},60000)}
 // Zoom & Verschieben
