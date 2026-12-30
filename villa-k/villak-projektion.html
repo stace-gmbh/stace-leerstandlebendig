@@ -635,7 +635,7 @@ document.querySelectorAll('#rooms .w').forEach(room=>{const n=+room.dataset.n,g=
   if(d.bubble){const bb=document.createElement('div');bb.className='mbub';bb.textContent=d.bubble.txt;bb.style.left=d.bubble.x+'%';bb.style.top=d.bubble.y+'%';pic.append(bb)}
   const out=document.createElement('div');out.className='mpico';w.append(out);
   if(KEY(n)===10){const z=document.createElement('img');z.className='mzopf';z.src=U('m/f10_zopf.png');z.alt='';Object.assign(z.style,{position:'absolute',left:(296/720*100)+'%',top:'100%',width:(104/720*100)+'%',clipPath:'inset(0 0 100% 0)',webkitClipPath:'inset(0 0 100% 0)'});out.append(z)}
-  const CROP={1:[12,99]},cr=CROP[KEY(n)];const fit=(HH=H)=>{const pw=cr?W*100/(cr[1]-cr[0]):W;const st={width:pw+'px',height:HH+'px',left:(cr?-pw*cr[0]/100:0)+'px',top:'0px'};Object.assign(pic.style,st);Object.assign(out.style,st)};
+  const CROP={1:[12,99]},cr=CROP[KEY(n)];const fit=(HH)=>{HH=+HH||H;const pw=cr?W*100/(cr[1]-cr[0]):W;const st={width:pw+'px',height:HH+'px',left:(cr?-pw*cr[0]/100:0)+'px',top:'0px'};Object.assign(pic.style,st);Object.assign(out.style,st)};
   img.onload=()=>fit();if(img.complete)fit();
   layer.append(w);win[n]={w,g,room,pic,fx,out,d,Q,H,fit,img,cr}});
 function place(){const sr=stage.getBoundingClientRect(),vr=svg.getBoundingClientRect(),vb=(svg.getAttribute('viewBox')||'0 0 1 1').split(/[\s,]+/).map(Number);
