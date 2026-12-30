@@ -380,12 +380,12 @@ footer{background:var(--bg2);padding:20px 0;font-size:13px;color:var(--mute)}
 .pstreet{font:104px Righteous,Figtree,sans-serif;fill:#ffe9a8;letter-spacing:2px;paint-order:stroke;stroke:#1a1426;stroke-width:10px}
 #pqr,#pqr2{position:absolute;bottom:2.2vw;width:11vw;background:#e2dbe2;border-radius:1vw;padding:.9vw;text-align:center;font:1.45vw/1.15 Righteous,Figtree,sans-serif;color:#2a1d40;z-index:19;transition:opacity 1s}
 #pqr{left:2.2vw}#pqr2{right:2.2vw;z-index:21}
-#plogo{position:absolute;top:1.6vw;right:1.6vw;width:15vw;height:auto;z-index:21;pointer-events:none;filter:drop-shadow(0 0 .6vw rgba(255,255,255,.25))}
+#plogo{position:absolute;top:1.8vw;left:2.2vw;transition:opacity 1s;width:15vw;height:auto;z-index:21;pointer-events:none;filter:drop-shadow(0 0 .6vw rgba(255,255,255,.25))}
 .pqr svg{display:block;width:100%;height:auto}
 .pqr span{display:block;margin-top:.4vw}
-body.pzoom #pqr{opacity:0}
+body.pzoom #pqr,body.pzoom #plogo{opacity:0}
 .pstreet,#pqr{font-family:Righteous,Figtree,sans-serif}
-#pcap{position:absolute;top:0;right:0;bottom:0;width:50vw;display:flex;flex-direction:column;justify-content:center;padding:7vw 4.5vw 15.5vw;box-sizing:border-box;background:#171030;color:#fff;opacity:0;transform:translateX(6vw);transition:opacity 1s,transform 1s;pointer-events:none;z-index:20}
+#pcap{position:absolute;top:0;right:0;bottom:0;width:50vw;display:flex;flex-direction:column;justify-content:center;padding:2.5vw 4.5vw 15.5vw;box-sizing:border-box;background:#171030;color:#fff;opacity:0;transform:translateX(6vw);transition:opacity 1s,transform 1s;pointer-events:none;z-index:20}
 #pcap.on{opacity:1;transform:none}
 #pcap b{display:block;font:400 5.2vw/1.05 Righteous,sans-serif;color:#ffd27a}
 #pcap span{display:block;font:500 3vw/1.42 Figtree,'DejaVu Sans',Arial,sans-serif;margin-top:2.4vw;color:#fff4e0}
@@ -847,7 +847,7 @@ if(PROJ){
     mor.animate([{transform:'translate(45px,0)'},{transform:'translate(45px,0)',offset:.24},{transform:'translate(0,0)',offset:.36},{transform:'translate(0,-4px) rotate(7deg)',offset:.55},{transform:'translate(0,0)',offset:.7},{transform:'translate(45px,0)',offset:.82},{transform:'translate(45px,0)'}],{duration:T,fill:'both',easing:'ease-in-out',composite:'add'});
     setTimeout(()=>g.remove(),T+200)}
   let idleN=0;
-  const MOODS=[snow,star,birds,fireworks,snow,star,birds];
+  const MOODS=[star,birds,fireworks,star,birds];
   const mood=()=>{if(Math.random()<.85)MOODS[Math.floor(Math.random()*MOODS.length)]();if(Math.random()<.3)setTimeout(MOODS[Math.floor(Math.random()*MOODS.length)],1800)};
   // Ablauf: 5 s ganzes Haus, dann Fenster heranzoomen, Animation, herauszoomen
   function idle(){mood();idleN++;let wait=5000;if(idleN%3===0){setTimeout(maxmoritz,600);wait=6400}setTimeout(zoomIn,wait)}
