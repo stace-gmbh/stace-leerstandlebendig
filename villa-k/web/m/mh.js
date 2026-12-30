@@ -97,7 +97,7 @@ const OUT={
  18:o=>{for(let i=0;i<14;i++)opart(o,rnd(38,62),78,{html:CRUMB,dx:[-20,20],dy:[90,170],dur:[1.3,2],rot:300,delay:3200,gap:260},i)},
  24:o=>{for(let i=0;i<26;i++)opart(o,rnd(5,95),98.5,{html:SNOW,dx:[-12,12],dy:[25,110],dur:[1.6,2.8],delay:1800,gap:150},i)},
  10:(o,w)=>{const z=w.querySelector('.mzopf');if(!z)return;
-   z.animate([{clipPath:'inset(0 0 100% 0)',webkitClipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',webkitClipPath:'inset(0 0 0% 0)',offset:.35},{clipPath:'inset(0 0 0% 0)',webkitClipPath:'inset(0 0 0% 0)',offset:.82},{clipPath:'inset(0 0 100% 0)',webkitClipPath:'inset(0 0 100% 0)'}],{duration:8200,delay:400,fill:'both',easing:'cubic-bezier(.45,0,.55,1)'})}
+   z.animate([{transform:'translate3d(0,-101%,0)'},{transform:'translate3d(0,0,0)',offset:.36},{transform:'translate3d(0,0,0)',offset:.78},{transform:'translate3d(0,-101%,0)'}],{duration:8200,delay:400,fill:'both',easing:'cubic-bezier(.42,0,.58,1)'})}
 };
 const DUR={10:8800};
 // Aufbau über den Fenstern des Hauses
@@ -124,7 +124,7 @@ document.querySelectorAll('#rooms .w').forEach(room=>{const n=+room.dataset.n,g=
   const fx=document.createElement('div');fx.className='mfx';pic.append(fx);
   if(d.bubble){const bb=document.createElement('div');bb.className='mbub';bb.textContent=d.bubble.txt;bb.style.left=d.bubble.x+'%';bb.style.top=d.bubble.y+'%';pic.append(bb)}
   const out=document.createElement('div');out.className='mpico';w.append(out);
-  if(KEY(n)===10){const z=document.createElement('img');z.className='mzopf';z.src=U('m/f10_zopf.png');z.alt='';Object.assign(z.style,{position:'absolute',left:(296/720*100)+'%',top:'100%',width:(104/720*100)+'%',clipPath:'inset(0 0 100% 0)',webkitClipPath:'inset(0 0 100% 0)'});out.append(z)}
+  if(KEY(n)===10){const zw=document.createElement('div');zw.className='mzopfw';Object.assign(zw.style,{position:'absolute',left:(296/720*100)+'%',top:'100%',width:(104/720*100)+'%',overflow:'hidden'});const z=document.createElement('img');z.className='mzopf';z.src=U('m/f10_zopf.png');z.alt='';Object.assign(z.style,{transform:'translate3d(0,-101%,0)',willChange:'transform',backfaceVisibility:'hidden'});zw.append(z);out.append(zw)}
   const CROP={1:[12,99]},cr=CROP[KEY(n)];const fit=(HH)=>{HH=+HH||H;const pw=cr?W*100/(cr[1]-cr[0]):W;const st={width:pw+'px',height:HH+'px',left:(cr?-pw*cr[0]/100:0)+'px',top:'0px'};Object.assign(pic.style,st);Object.assign(out.style,st)};
   img.onload=()=>fit();if(img.complete)fit();
   layer.append(w);win[n]={w,g,room,pic,fx,out,d,Q,H,fit,img,cr}});
