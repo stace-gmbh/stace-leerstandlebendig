@@ -1,0 +1,146 @@
+
+#mhl{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#fxl,#rooms{display:none}
+#msnow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hit:focus,.hit:focus-visible,#house:focus{outline:none!important}
+.hit.next{stroke:none!important}
+@media (orientation:landscape){.stage.zoomed .toast{left:auto;right:max(12px,env(safe-area-inset-right));transform:none;width:min(380px,44%)}.stage.zoomed .toast[hidden]{transform:translateY(12px)}}
+#fassade polygon[fill="#2b2438"]{fill:#7a7290}
+.mh.mwin{position:absolute;left:0;top:0;transform-origin:0 0;font-family:Righteous,Figtree,sans-serif}
+.mh .mclip{position:absolute;inset:0;overflow:hidden;background:#2a2030}
+.mh .mpic img{display:block;width:100%;height:100%}
+.mh .mpic,.mh .mpico{position:absolute}
+.mh .mzopf{display:block;height:auto}
+.mh .mpic img{height:100%!important}
+.mh .mpic{position:absolute;left:0;right:0;bottom:0;width:100%}
+.mh .mpic img{display:block;width:100%;height:auto}
+.mh .mlayer{position:absolute;inset:0;background-size:100% 100%;will-change:transform}
+.mh .mfx{position:absolute;inset:0;pointer-events:none}
+.mh .mbub{position:absolute;background:rgba(246,226,180,.9);color:#6a4318;border:1.5px solid rgba(150,98,40,.45);font:13px/1.25 Righteous,sans-serif;padding:6px 9px;border-radius:12px;box-shadow:0 2px 10px rgba(120,70,10,.35);opacity:0;transform:scale(.6);transition:all .35s;max-width:70%;z-index:8;text-align:center}
+.mh .mbub.on{opacity:1;transform:scale(1)}
+.mh .mglow{position:absolute;border-radius:50%;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle,rgba(255,214,120,.75),rgba(255,180,60,0) 70%);animation:mk_flick 1.6s infinite alternate}
+@keyframes mk_flick{0%{opacity:.55;transform:scale(.95)}35%{opacity:.85}60%{opacity:.6;transform:scale(1.05)}100%{opacity:.9}}
+.mh .mpt{position:absolute;pointer-events:none;will-change:transform,opacity}
+.mh .mplay .m-shake{animation:mk_shake .32s ease-in-out 9}
+@keyframes mk_shake{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(-1.5%,1%) rotate(-2deg)}75%{transform:translate(1.5%,-1%) rotate(2deg)}}
+.mh .mplay .m-tug{animation:mk_tug .7s ease-in-out 4}
+@keyframes mk_tug{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3%) rotate(-4deg)}}
+.mh .mplay .m-sway{animation:mk_sway 1.2s ease-in-out 3}
+@keyframes mk_sway{0%,100%{transform:rotate(0)}30%{transform:rotate(-7deg)}70%{transform:rotate(6deg)}}
+.mh .mplay .m-tumble{animation:mk_tumble 1.6s ease-in forwards}
+@keyframes mk_tumble{0%{transform:translate(0,0) rotate(0)}60%{transform:translate(4%,6%) rotate(60deg);opacity:1}100%{transform:translate(6%,11%) rotate(110deg) scale(.6);opacity:0}}
+.mh .mplay .m-cheer{animation:mk_cheer .5s ease-in-out 6}
+@keyframes mk_cheer{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5%)}}
+.mh .mplay .m-peek{animation:mk_peek 3.6s ease-in-out}
+@keyframes mk_peek{0%,100%{transform:translateX(0)}25%,45%{transform:translateX(7%)}65%{transform:translateX(-1%)}}
+.mh .m-pend{animation:mk_pend 1.2s ease-in-out infinite alternate}
+@keyframes mk_pend{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+.mh .mplay .m-hop{animation:mk_hop .55s cubic-bezier(.3,.6,.4,1) 5}
+@keyframes mk_hop{0%,100%{transform:translateY(0) scaleY(1)}15%{transform:translateY(0) scaleY(.9)}50%{transform:translateY(-9%) scaleY(1.05)}}
+.mh .mplay .m-float{animation:mk_float 1.4s ease-in-out 3}
+@keyframes mk_float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4%)}}
+.mh .mplay .m-fly{animation:mk_fly 3.4s ease-in-out}
+@keyframes mk_fly{0%,100%{transform:translate(0,0)}30%{transform:translate(-4%,3%)}60%{transform:translate(3%,-2%)}}
+.mh .mplay .m-step{animation:mk_step 2.6s ease-in-out}
+@keyframes mk_step{0%,100%{transform:translate(0,0) rotate(0)}55%{transform:translate(4%,2%) rotate(3deg)}75%{transform:translate(5%,6%) rotate(8deg)}}
+.mh .mplay .m-ears{animation:mk_ears 3.6s ease-in-out}
+@keyframes mk_ears{0%,100%{transform:scaleY(1)}30%,70%{transform:scaleY(1.35)}}
+.mh .mplay .m-braid{animation:mk_braid 2.4s ease-in-out 2}
+@keyframes mk_braid{0%,100%{transform:rotate(0)}50%{transform:rotate(2.5deg) translateY(2%)}}
+.mh .m-wheel{animation:mk_wheel 6s linear infinite}
+.mh .mplay .m-wheel{animation-duration:1.4s}
+@keyframes mk_wheel{to{transform:rotate(360deg)}}
+.mh .mplay .m-wobble{animation:mk_wobble .9s ease-in-out 4}
+@keyframes mk_wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-2.5deg)}75%{transform:rotate(2.5deg)}}
+.mh .mplay .m-tower{animation:mk_tower 1.3s ease-in-out 3}
+@keyframes mk_tower{0%,100%{transform:skewX(0)}30%{transform:skewX(-3deg)}70%{transform:skewX(2.5deg)}}
+.mh .mplay .m-nibble{animation:mk_nibble .35s ease-in-out 8}
+@keyframes mk_nibble{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.2%)}}
+.mh .mplay .m-flap{animation:mk_flap .45s ease-in-out 7}
+@keyframes mk_flap{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-3%) scaleY(.92)}}
+.mh .mplay .m-nod{animation:mk_nod 3s ease-in-out}
+@keyframes mk_nod{0%,100%{transform:rotate(0)}40%,70%{transform:rotate(-10deg) translateY(-2%)}}
+.mh .mplay .m-run{animation:mk_run 2.8s ease-in-out}
+@keyframes mk_run{0%{transform:translate(0,0)}20%{transform:translate(3%,-4%)}40%{transform:translate(8%,0)}60%{transform:translate(13%,-4%)}80%{transform:translate(17%,0);opacity:1}100%{transform:translate(20%,0);opacity:0}}
+.mh .mplay .m-snip{animation:mk_snip .35s ease-in-out 6}
+@keyframes mk_snip{0%,100%{transform:rotate(0)}50%{transform:rotate(-8deg)}}
+.mh .mplay .m-plop{animation:mk_plop 3.2s ease-in-out}
+@keyframes mk_plop{0%,55%{transform:translate(0,0) rotate(0)}70%{transform:translate(-3%,3%) rotate(-8deg)}85%,100%{transform:translate(0,0) rotate(0)}}
+.mh .mplay .m-dance{animation:mk_dance .6s ease-in-out 6}
+@keyframes mk_dance{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-4%) rotate(-5deg)}75%{transform:translateY(-4%) rotate(5deg)}}
+.mh .mplay .m-strut{animation:mk_strut 2.6s cubic-bezier(.45,0,.55,1) 2}
+@keyframes mk_strut{0%,100%{transform:rotate(0) translateY(0) scale(1)}30%{transform:rotate(-1.4deg) translateY(-.7%) scale(1.012)}50%{transform:rotate(-.4deg) translateY(-.9%) scale(1.015)}75%{transform:rotate(1.2deg) translateY(-.5%) scale(1.01)}}
+.mh .mplay .m-bounce{animation:mk_bounce .4s ease-in-out 8}
+@keyframes mk_bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-3%)}}
+.mh .mplay .m-slap{animation:mk_slap 1.4s ease-in 2}
+@keyframes mk_slap{0%,100%{transform:translateY(0)}40%{transform:translateY(-9%) rotate(-4deg)}55%{transform:translateY(1%)}}
+.mh .mplay .m-race{animation:mk_race 3s ease-in}
+@keyframes mk_race{0%{transform:translate(0,0)}25%{transform:translate(4%,-5%)}45%{transform:translate(9%,0)}65%{transform:translate(14%,-5%)}85%{transform:translate(19%,0)}100%{transform:translate(19%,0)}}
+.mh .mplay .m-squash{animation:mk_squash 2s ease-in-out}
+@keyframes mk_squash{0%,100%{transform:scale(1)}20%{transform:scale(1.08,.92)}40%{transform:scale(.96,1.04)}}
+.mh .mplay .m-holle{animation:mk_holle 3.4s ease-in-out}
+@keyframes mk_holle{0%,52%,100%{transform:none}6%{transform:rotate(-2.2deg) translate(-.6%,.3%)}12%{transform:rotate(2deg) translate(.5%,-.4%)}18%{transform:rotate(-2deg) translate(-.5%,.3%)}24%{transform:rotate(1.8deg) translate(.4%,-.3%)}30%{transform:rotate(-1.4deg)}38%{transform:rotate(1deg)}46%{transform:rotate(-.4deg)}}
+.mh .mglow.strong{animation:mk_flick2 .9s infinite;background:radial-gradient(circle,rgba(255,220,130,.95),rgba(255,180,60,0) 70%)}
+@keyframes mk_flick2{0%{opacity:.5;transform:scale(.9)}20%{opacity:1;transform:scale(1.12)}40%{opacity:.6}55%{opacity:.95;transform:scale(1.05)}75%{opacity:.55;transform:scale(.95)}100%{opacity:.9}}
+.mh .mplay .m-flapsoft{animation:mk_flapsoft .6s ease-in-out 6}
+@keyframes mk_flapsoft{0%,100%{transform:translateY(0)}50%{transform:translateY(-1%)}}
+.mh .mplay .m-hop2{animation:mk_hop2 .6s ease-in-out 5}
+@keyframes mk_hop2{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5%)}}
+.mh .mplay .m-pulse{animation:mk_pulse 3.6s ease-in-out}
+@keyframes mk_pulse{0%,100%{transform:scale(1)}25%{transform:scale(1.18)}50%{transform:scale(.95)}75%{transform:scale(1.12)}}
+.mh .mplay .m-cloth{animation:mk_cloth 2.2s cubic-bezier(.45,0,.55,1) 2}
+@keyframes mk_cloth{0%,100%{transform:translateY(0)}45%{transform:translateY(-1.5%)}60%{transform:translateY(.3%)}}
+@keyframes mk_ears{0%,100%{transform:scaleY(.85)}35%,75%{transform:scaleY(1.3)}}
+.mh .mplay .m-tail{animation:mk_tail 1.3s ease-in-out 3}
+@keyframes mk_tail{0%,100%{transform:rotate(0)}30%{transform:rotate(-7deg)}70%{transform:rotate(5deg)}}
+.mh .mplay .m-stone{animation:mk_stone 2.4s ease-in forwards}
+@keyframes mk_stone{0%{transform:translate(0,0) rotate(0)}18%{transform:translate(.5%,-1%) rotate(-8deg)}55%{transform:translate(4%,5%) rotate(55deg)}80%{transform:translate(6%,14%) rotate(95deg)}100%{transform:translate(6%,16%) rotate(100deg);opacity:0}}
+.mh .mplay .m-cheer2{animation:mk_cheer2 .55s ease-in-out 6}
+@keyframes mk_cheer2{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-1.2%) rotate(-1.5deg)}}
+.mh .mplay .m-fly2{animation:mk_fly2 1.8s linear 3}
+@keyframes mk_fly2{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(.5%,-.3%) rotate(8deg)}50%{transform:translate(0,-.5%) rotate(0)}75%{transform:translate(-.5%,-.2%) rotate(-8deg)}100%{transform:translate(0,0) rotate(0)}}
+.mh .mplay .m-dance2{animation:mk_dance2 .7s ease-in-out 5}
+@keyframes mk_dance2{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-3%) rotate(-4deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-3%) rotate(4deg)}}
+.mh .mplay .m-dash{animation:mk_dash 3.2s cubic-bezier(.3,.2,.35,1) 1 both,mk_bob .4s ease-in-out 7}
+@keyframes mk_dash{from{translate:14% -16%;scale:.55}to{translate:0 0;scale:1}}
+@keyframes mk_bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5%)}}
+.mh .mplay .m-tower2{animation:mk_tower2 2.6s cubic-bezier(.45,0,.55,1) 2}
+@keyframes mk_tower2{0%,100%{transform:rotate(0)}30%{transform:rotate(-1.6deg)}70%{transform:rotate(1.3deg)}}
+.mh .mplay .m-hop3{animation:mk_hop3 .9s cubic-bezier(.45,0,.55,1) 4}
+@keyframes mk_hop3{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5%)}}
+.mh .mplay .m-nod2{animation:mk_nod2 2.4s cubic-bezier(.45,0,.55,1) 2}
+@keyframes mk_nod2{0%,100%{transform:rotate(0)}35%,60%{transform:rotate(-9deg) translateY(1%)}}
+.mh .mplay .m-gb1{animation:mk_gb1path 5s cubic-bezier(.45,0,.55,1) 1 both,mk_fidget 1.4s cubic-bezier(.45,0,.55,1) 2.9s 3}
+.mh .mplay .m-gb2{animation:mk_gb2path 5s cubic-bezier(.45,0,.55,1) 1 both,mk_fidget 1.4s cubic-bezier(.45,0,.55,1) 3.5s 3}
+@keyframes mk_gb1path{0%{opacity:0;translate:-4% -1%;scale:.7}6%{opacity:0;translate:-4% -1%;scale:.7}20%{opacity:1;translate:0 0;scale:1}26%{translate:0 0;scale:1}37%{translate:4% -6%;scale:1}49%{translate:8% 13.5%;scale:1}52%{translate:8% 13.5%;scale:1.04 .94}56%,100%{opacity:1;translate:8% 13.5%;scale:1}}
+@keyframes mk_gb2path{0%,54%{opacity:0;translate:1% 1.5%;scale:.6}62%{opacity:1;translate:1% 1.5%;scale:1.05}68%,100%{opacity:1;translate:1% 1.5%;scale:1}}
+@keyframes mk_waddle{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(-6deg) translateY(-1%)}75%{transform:rotate(6deg) translateY(-1%)}}
+.mh .mplay .m-magic{animation:mk_magic 1.6s cubic-bezier(.3,0,.3,1) 1 both}
+@keyframes mk_magic{0%{opacity:0;transform:translateY(-5%) scale(.6) rotate(-6deg);filter:brightness(1.8) blur(2px)}45%{opacity:1;filter:brightness(1.4) blur(0)}65%{transform:translateY(.4%) scale(1.04) rotate(2deg)}82%{transform:translateY(-.3%) scale(.99) rotate(-1deg)}100%{opacity:1;transform:none;filter:none}}
+.mh .mplay .m-swoop{animation:mk_swoop 2.6s cubic-bezier(.45,0,.55,1) 2}
+@keyframes mk_swoop{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(-3%,1.5%) rotate(-5deg)}}
+.mh .mplay .m-swoop2{animation:mk_swoop2 2.6s cubic-bezier(.45,0,.55,1) 2}
+@keyframes mk_swoop2{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(2.5%,-1.5%) rotate(4deg)}}
+@keyframes mk_fidget{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(-5deg) translateY(-.8%)}50%{transform:rotate(0) translateY(0)}75%{transform:rotate(5deg) translateY(-.8%)}}
+.mh .mplay .m-sad{animation:mk_sad 4s cubic-bezier(.45,0,.55,1) 1 both}
+@keyframes mk_sad{0%,100%{transform:rotate(0)}35%,65%{transform:rotate(13deg)}}
+.mh .mplay .m-ear2{animation:mk_ear2 3.2s cubic-bezier(.45,0,.55,1) 1 both}
+@keyframes mk_ear2{0%{transform:scale(.4)}12%{transform:scale(.4)}45%{transform:scale(1.12) rotate(0)}55%{transform:scale(1) rotate(-4deg)}65%{transform:scale(1.04) rotate(3deg)}75%,100%{transform:scale(1) rotate(0)}}
+.mh .mplay .m-guck{animation:mk_guck 2.8s cubic-bezier(.45,0,.55,1) 1 both}
+@keyframes mk_guck{0%{transform:translate(0,0) rotate(0)}35%{transform:translate(2.2%,-.5%) rotate(1deg)}70%{transform:translate(4.5%,2.5%) rotate(15deg)}82%{transform:translate(4.8%,2.1%) rotate(13deg)}100%{transform:translate(4.8%,2.2%) rotate(13.5deg)}}
+.mh .mplay .m-sing{animation:mk_sing 1.4s cubic-bezier(.45,0,.55,1) 3}
+@keyframes mk_sing{0%,100%{transform:rotate(0) scaleY(1)}25%{transform:rotate(-2.2deg) scaleY(1.015)}50%{transform:rotate(0) scaleY(.99)}75%{transform:rotate(2.2deg) scaleY(1.015)}}
+.mh .m-pend2{animation:mk_pend2 2s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes mk_pend2{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.mh .mlayer[data-a="m-wink"]{opacity:0}
+.mh .mplay .m-wink{animation:mk_wink 3.6s linear 1}
+@keyframes mk_wink{0%,22%{opacity:0}23%,33%{opacity:1}34%,55%{opacity:0}56%,66%{opacity:1}67%,100%{opacity:0}}
+.mh .mplay .m-frog{animation:mk_frog 3.8s linear 1 both}
+@keyframes mk_frog{0%{opacity:0;transform:translate(-13%,1%) scale(.45)}4%{opacity:0;transform:translate(-13%,1%) scale(.45)}6.5%{opacity:0.38;transform:translate(-13%,0.22%) scale(0.469)}9.0%{opacity:0.75;transform:translate(-13%,-1.50%) scale(0.510)}11.5%{opacity:1.00;transform:translate(-13%,-3.22%) scale(0.551)}14.0%{opacity:1.00;transform:translate(-13%,-4.00%) scale(0.570)}16.7%{opacity:1;transform:translate(-11.92%,-6.65%) scale(0.606)}19.3%{opacity:1;transform:translate(-10.83%,-8.75%) scale(0.642)}22.0%{opacity:1;transform:translate(-9.75%,-10.31%) scale(0.677)}24.7%{opacity:1;transform:translate(-8.67%,-11.33%) scale(0.713)}27.3%{opacity:1;transform:translate(-7.58%,-11.81%) scale(0.749)}30.0%{opacity:1;transform:translate(-6.50%,-11.75%) scale(0.785)}32.7%{opacity:1;transform:translate(-5.42%,-11.15%) scale(0.821)}35.3%{opacity:1;transform:translate(-4.33%,-10.00%) scale(0.857)}38.0%{opacity:1;transform:translate(-3.25%,-8.31%) scale(0.892)}40.7%{opacity:1;transform:translate(-2.17%,-6.08%) scale(0.928)}43.3%{opacity:1;transform:translate(-1.08%,-3.31%) scale(0.964)}46.0%{opacity:1;transform:translate(0.00%,0.00%) scale(1.000)}50%{transform:translate(0,0) scale(1.06,.9)}55%{transform:translate(0,0) scale(1)}57.7%{transform:translate(0,-2.88%) scale(1)}60.4%{transform:translate(0,-5.12%) scale(1)}63.1%{transform:translate(0,-6.72%) scale(1)}65.8%{transform:translate(0,-7.68%) scale(1)}68.5%{transform:translate(0,-8.00%) scale(1)}71.2%{transform:translate(0,-7.68%) scale(1)}73.9%{transform:translate(0,-6.72%) scale(1)}76.6%{transform:translate(0,-5.12%) scale(1)}79.3%{transform:translate(0,-2.88%) scale(1)}82.0%{transform:translate(0,-0.00%) scale(1)}86%{transform:translate(0,0) scale(1.05,.93)}91%,100%{opacity:1;transform:translate(0,0) scale(1)}}
+.mh .mplay .m-stomp{animation:mk_stomp 1.3s cubic-bezier(.45,0,.55,1) 3}
+@keyframes mk_stomp{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(-2.5deg) translateY(-.8%)}50%{transform:rotate(0) translateY(0)}75%{transform:rotate(2.5deg) translateY(-.8%)}}
+.mh .mplay .m-snip2{animation:mk_snip2 .9s cubic-bezier(.45,0,.55,1) 4}
+@keyframes mk_snip2{0%,100%{transform:rotate(0) translateX(0)}50%{transform:rotate(-5deg) translateX(-.8%)}}
+.mh .mlayer[data-a="m-blink2"]{opacity:0}
+.mh .mplay .m-blink2{animation:mk_blink2 4.6s linear 1}
+@keyframes mk_blink2{0%,18%{opacity:0}19%,23%{opacity:1}24%,52%{opacity:0}53%,57%{opacity:1}58%,80%{opacity:0}81%,85%{opacity:1}86%,100%{opacity:0}}
