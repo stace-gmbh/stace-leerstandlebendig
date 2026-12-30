@@ -382,11 +382,13 @@ footer{background:var(--bg2);padding:20px 0;font-size:13px;color:var(--mute)}
 #pqr svg{display:block;width:100%;height:auto}
 #pqr span{display:block;margin-top:.4vw}
 body.pzoom #pqr{opacity:0}
-#pcap b,.pstreet,#pqr{font-family:Righteous,Figtree,sans-serif}
-#pcap{position:absolute;right:3vw;top:50%;width:54vw;padding:2.6vw 3vw 2.8vw;border-radius:2vw;background:rgba(18,13,38,.86);box-shadow:0 1vw 4vw rgba(0,0,0,.45);color:#fff;font-family:Righteous,Figtree,sans-serif;opacity:0;transform:translate(3vw,-50%);transition:opacity 1s,transform 1s;pointer-events:none;z-index:20}
-#pcap.on{opacity:1;transform:translate(0,-50%)}
-#pcap b{display:block;font-weight:400;font-size:5.2vw;line-height:1.05;color:#ffd27a}
-#pcap span{display:block;font-size:3.1vw;line-height:1.3;margin-top:1.4vw;color:#fff4e0}
+.pstreet,#pqr{font-family:Righteous,Figtree,sans-serif}
+#pcap{position:absolute;top:0;right:0;bottom:0;width:50vw;display:flex;flex-direction:column;justify-content:center;padding:0 4.5vw;background:#171030;color:#fff;opacity:0;transform:translateX(6vw);transition:opacity 1s,transform 1s;pointer-events:none;z-index:20}
+#pcap.on{opacity:1;transform:none}
+#pcap b{display:block;font:400 5.2vw/1.05 Righteous,sans-serif;color:#ffd27a}
+#pcap span{display:block;font:500 3vw/1.42 Figtree,'DejaVu Sans',Arial,sans-serif;margin-top:2.4vw;color:#fff4e0}
+#pdim{position:absolute;inset:0;background:#120d26;opacity:0;transition:opacity 1s;z-index:4;pointer-events:none}
+#pdim.on{opacity:.82}
 </style>
 </head>
 <body>
@@ -633,18 +635,26 @@ document.querySelectorAll('#rooms .w').forEach(room=>{const n=+room.dataset.n,g=
   if(d.bubble){const bb=document.createElement('div');bb.className='mbub';bb.textContent=d.bubble.txt;bb.style.left=d.bubble.x+'%';bb.style.top=d.bubble.y+'%';pic.append(bb)}
   const out=document.createElement('div');out.className='mpico';w.append(out);
   if(KEY(n)===10){const z=document.createElement('img');z.className='mzopf';z.src=U('m/f10_zopf.png');z.alt='';Object.assign(z.style,{position:'absolute',left:(296/720*100)+'%',top:'100%',width:(104/720*100)+'%',clipPath:'inset(0 0 100% 0)',webkitClipPath:'inset(0 0 100% 0)'});out.append(z)}
-  const CROP={1:[12,99]},cr=CROP[KEY(n)];const fit=()=>{const pw=cr?W*100/(cr[1]-cr[0]):W;const st={width:pw+'px',height:H+'px',left:(cr?-pw*cr[0]/100:0)+'px',top:'0px'};Object.assign(pic.style,st);Object.assign(out.style,st)};
+  const CROP={1:[12,99]},cr=CROP[KEY(n)];const fit=(HH=H)=>{const pw=cr?W*100/(cr[1]-cr[0]):W;const st={width:pw+'px',height:HH+'px',left:(cr?-pw*cr[0]/100:0)+'px',top:'0px'};Object.assign(pic.style,st);Object.assign(out.style,st)};
   img.onload=fit;if(img.complete)fit();
-  layer.append(w);win[n]={w,g,room,pic,fx,out,d,Q}});
+  layer.append(w);win[n]={w,g,room,pic,fx,out,d,Q,H,fit,img,cr}});
 function place(){const sr=stage.getBoundingClientRect(),vr=svg.getBoundingClientRect(),vb=(svg.getAttribute('viewBox')||'0 0 1 1').split(/[\s,]+/).map(Number);
   const s=Math.min(vr.width/vb[2],vr.height/vb[3]),tx=vr.left-sr.left+(vr.width-vb[2]*s)/2-vb[0]*s,ty=vr.top-sr.top+(vr.height-vb[3]*s)/2-vb[1]*s;
-  for(const n in win){const o=win[n];const open=o.room.classList.contains('open');o.w.style.display=open?'':'none';if(!open)continue;
+  for(const n in win){const o=win[n];const open=o.room.classList.contains('open');o.w.style.display=open?'':'none';if(!open||o.flat)continue;
     const m=o.Q;
     o.w.style.transform=`matrix(${m.a*s},${m.b*s},${m.c*s},${m.d*s},${m.e*s+tx},${m.f*s+ty})`}}
 new MutationObserver(place).observe(svg,{attributes:true,attributeFilter:['viewBox']});
 document.querySelectorAll('#rooms .w').forEach(r=>new MutationObserver(place).observe(r,{attributes:true,attributeFilter:['class']}));
 addEventListener('resize',()=>requestAnimationFrame(place));new ResizeObserver(()=>requestAnimationFrame(place)).observe(stage);
 requestAnimationFrame(place);setTimeout(place,300);setTimeout(place,1200);
+
+// Projektion: Fenster unverzerrt und gerade als Bild zeigen
+function flat(n,cx,cy,h){const o=win[n];if(!o||!o.img.naturalWidth)return false;const r=o.img.naturalHeight/o.img.naturalWidth*(o.cr?(o.cr[1]-o.cr[0])/100:1),Hn=W*r,s=h/Hn;
+  o.flat=true;o.w.style.zIndex=5;o.w.style.transition='transform 1.1s cubic-bezier(.45,0,.55,1),height 1.1s cubic-bezier(.45,0,.55,1)';
+  o.w.style.height=Hn+'px';o.fit(Hn);o.pic.style.transition=o.w.style.transition.replace(/transform/,'height');
+  o.w.style.transform=`matrix(${s},0,0,${s},${cx-W*s/2},${cy-h/2})`;return true}
+function unflat(n){const o=win[n];if(!o||!o.flat)return;o.flat=false;o.w.style.height=o.H+'px';o.fit(o.H);place();
+  setTimeout(()=>{o.w.style.transition='';o.pic.style.transition='';o.w.style.zIndex=''},1200)}
 const timers={};
 function play(n){const o=win[n];if(!o)return;const d=o.d,pic=o.pic,fx=o.fx,c=o.w;
   pic.classList.remove('mplay');void pic.offsetWidth;pic.classList.add('mplay');
@@ -693,7 +703,7 @@ function play(n){const o=win[n];if(!o)return;const d=o.d,pic=o.pic,fx=o.fx,c=o.w
       cx.globalAlpha=.55+f.r*.15;cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fill()}
     acc=Math.max(0,Math.min(1,acc+(I-.5)*dt*.03));floor();requestAnimationFrame(step)}
   requestAnimationFrame(step)})();
-window.MH={S:S2,play,dur:n=>{const d=S2[n];return d?Math.max(d.dur||5200,DUR[KEY(n)]||0):5200}};
+window.MH={S:S2,play,flat,unflat,dur:n=>{const d=S2[n];return d?Math.max(d.dur||5200,DUR[KEY(n)]||0):5200}};
 })();
 </script>
 <script>
@@ -811,10 +821,13 @@ if(PROJ){
   const mood=()=>{if(Math.random()<.85)MOODS[Math.floor(Math.random()*MOODS.length)]();if(Math.random()<.3)setTimeout(MOODS[Math.floor(Math.random()*MOODS.length)],1800)};
   // Ablauf: 5 s ganzes Haus, dann Fenster heranzoomen, Animation, herauszoomen
   function idle(){mood();setTimeout(zoomIn,5000)}
-  function zoomIn(){const n=nextWin();last=n;camera(target(n),1700,()=>{showCap(n);play(n,true);
+  const dim=document.createElement('div');dim.id='pdim';document.getElementById('mhl').append(dim);
+  function zoomIn(){const n=nextWin();last=n;camera(target(n),1700,()=>{showCap(n);
+    let fl=false;if(n!==10&&window.MH){fl=MH.flat(n,stage.clientWidth*.25,stage.clientHeight/2,stage.clientHeight*.94);if(fl)dim.classList.add('on')}
+    setTimeout(()=>play(n,true),fl?1100:0);
     const d=window.MH?MH.dur(n):5200,hold=Math.max(14000,2*d+1800);
     if(d+1200+d<=hold)setTimeout(()=>play(n,true),d+1200);
-    setTimeout(()=>{hideCap();camera(fit,1700,idle)},hold)})}
+    setTimeout(()=>{hideCap();dim.classList.remove('on');if(window.MH)MH.unflat(n);setTimeout(()=>camera(fit,1700,idle),fl?1100:0)},hold+(fl?1100:0))})}
   setTimeout(idle,1500);
   setInterval(()=>{},60000)}
 // Zoom & Verschieben
