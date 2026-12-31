@@ -544,7 +544,7 @@ function open(n){if(busy)return;busy=true;clear();cur=n;body.classList.add('wz')
     const dd=window.MH?MH.dur(n):5200;timers.push(setTimeout(()=>play(n,true),fl?1000:0));timers.push(setTimeout(()=>play(n,true),(fl?1000:0)+dd+1200));
     busy=false})}
 function close(){if(!cur||busy)return;busy=true;clear();const n=cur;cap.classList.remove('on');dim.classList.remove('on');if(window.MH)MH.unflat(n);
-  setTimeout(()=>cam(fit,1300,()=>{cur=0;busy=false;body.classList.remove('wz');setVB(fit);const h=hitEl[n];h&&h.focus&&h.focus({preventScroll:true})}),n===10?0:900)}
+  setTimeout(()=>cam(fit,1300,()=>{cur=0;busy=false;body.classList.remove('wz');setVB(fit)}),n===10?0:1300)}
 cap.querySelector('button').addEventListener('click',close);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)close()});
 const _tap=tap;tap=function(n){if(cur)return;if(opened.has(n)){open(n);return}_tap(n)};
